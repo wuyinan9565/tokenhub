@@ -22,6 +22,8 @@ release/TokenHub Setup 0.7.0.exe
 - [ ] 托盘可以打开主窗口
 - [ ] 托盘可以退出程序
 
+如果 Codex 或自动化环境不能点击安装向导，请由人工执行安装流程，并记录 Windows 未知发布者、SmartScreen 或杀毒软件提示。
+
 ## 2. 便携版测试
 
 测试文件：
