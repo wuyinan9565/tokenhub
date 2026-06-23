@@ -1,0 +1,22 @@
+# TokenHub v0.7.0 发布前检查清单
+
+- [ ] package.json 版本是否为 0.7.0
+- [ ] Settings 页面版本是否为 0.7.0
+- [ ] README 是否更新
+- [ ] CHANGELOG 是否更新
+- [ ] RELEASE_NOTES 是否更新
+- [ ] preflight 是否通过
+- [ ] npm run build 是否通过
+- [ ] npm run dist:win 是否通过
+- [ ] release/ 是否生成安装包
+- [ ] release/ 是否生成便携版
+- [ ] release/ 是否未被 Git 跟踪
+- [ ] 是否没有提交 node_modules
+- [ ] 是否没有提交数据库文件
+- [ ] 是否没有提交 .env
+- [ ] 是否没有提交日志文件
+- [ ] 是否没有真实 API Key
+- [ ] 是否没有真实用户数据
+- [ ] 是否完成安装版测试
+- [ ] 是否完成便携版测试
+- [ ] 是否完成托盘退出测试

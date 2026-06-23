@@ -1,8 +1,19 @@
 # TokenHub
 
-TokenHub（多模型 API 成本监控器 / AI API 油表）是一个运行在 Windows 本机的 AI API 成本监控工具。它帮助你统一查看 OpenAI、OpenRouter、DeepSeek 的用量、费用、余额，并能通过本地代理统计 OpenAI-compatible 请求。
+本地 AI API 成本监控器 / AI API 油表
+
+TokenHub 是一个 Windows 桌面工具，帮助你监控 OpenAI、OpenRouter、DeepSeek 以及 OpenAI-compatible 请求的用量、余额和费用，防止 API 账单失控。
 
 当前版本：v0.7.0。
+
+## 核心卖点
+
+- 本地运行，不上传 API Key
+- 支持 OpenAI / OpenRouter / DeepSeek
+- 支持本地代理统计
+- 支持预算提醒
+- 支持托盘常驻
+- 支持 Windows 安装包和便携版
 
 ## 适合谁用
 
@@ -37,7 +48,13 @@ TokenHub（多模型 API 成本监控器 / AI API 油表）是一个运行在 Wi
 
 ## 截图
 
-截图占位在 [docs/screenshots](docs/screenshots)。发布 GitHub Release 前可以补充 Dashboard、平台管理、本地代理、预算提醒和设置页截图。
+截图待补充，截图说明见 [docs/screenshots](docs/screenshots)：
+
+- Dashboard
+- Providers
+- ProxyMode
+- Budget
+- Settings
 
 ## 安装方法
 

@@ -1,11 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const root = process.cwd();
 const requiredFiles = [
   'package.json',
   'README.md',
   '.gitignore',
+  'CHANGELOG.md',
+  'RELEASE_NOTES.md',
+  'docs/TESTING_CHECKLIST.md',
+  'docs/RELEASE_CHECKLIST.md',
+  'docs/GITHUB_RELEASE_v0.7.0.md',
+  'docs/FEEDBACK_TEMPLATE.md',
+  'docs/SECURITY.md',
+  'docs/TROUBLESHOOTING.md',
   'src/db/schema.sql',
   'electron/main.js',
 ];
@@ -43,6 +52,18 @@ function exists(relativePath) {
   return fs.existsSync(path.join(root, relativePath));
 }
 
+function runGit(args) {
+  try {
+    return execFileSync('git', args, {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).trim();
+  } catch {
+    return '';
+  }
+}
+
 function walk(directory, files = []) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     if (ignoredDirectories.has(entry.name)) continue;
@@ -60,6 +81,11 @@ for (const file of requiredFiles) {
   if (!exists(file)) errors.push(`缺少必要文件：${file}`);
 }
 
+if (exists('package.json')) {
+  const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  if (packageJson.version !== '0.7.0') errors.push(`package.json 版本应为 0.7.0，当前为 ${packageJson.version || '未设置'}`);
+}
+
 if (!exists('build/icon.png') && !exists('build/icon.ico')) {
   errors.push('缺少应用图标：请至少提供 build/icon.png 或 build/icon.ico');
 }
@@ -71,6 +97,27 @@ if (exists('.env')) {
 const gitignore = exists('.gitignore') ? fs.readFileSync(path.join(root, '.gitignore'), 'utf8') : '';
 for (const pattern of ['node_modules/', 'dist/', 'release/', 'out/', '.env', '*.db', '*.sqlite', '*.sqlite3', 'logs/', '.cache/', 'local-config.json', 'user-data/']) {
   if (!gitignore.includes(pattern)) errors.push(`.gitignore 缺少规则：${pattern}`);
+}
+
+if (runGit(['rev-parse', '--is-inside-work-tree']) === 'true') {
+  if (!runGit(['check-ignore', 'release/'])) {
+    errors.push('release/ 未被 Git 忽略，请检查 .gitignore。');
+  }
+
+  const trackedFiles = runGit(['ls-files']).split(/\r?\n/).filter(Boolean);
+  const riskyTrackedFiles = trackedFiles.filter((file) => (
+    file === '.env'
+    || file === '.env.local'
+    || file.startsWith('release/')
+    || file.startsWith('node_modules/')
+    || file.startsWith('logs/')
+    || file.endsWith('.db')
+    || file.endsWith('.sqlite')
+    || file.endsWith('.sqlite3')
+    || file.endsWith('.log')
+    || file.includes('local-config.json')
+  ));
+  for (const file of riskyTrackedFiles) errors.push(`存在不应提交的风险文件：${file}`);
 }
 
 for (const filePath of walk(root)) {
