@@ -1,0 +1,81 @@
+{
+  "name": "tokenhub",
+  "version": "0.7.0",
+  "private": true,
+  "description": "本地 AI API 成本监控器，支持 OpenAI、OpenRouter、DeepSeek 与本地代理记账。",
+  "author": "TokenHub",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -s first \"vite\" \"wait-on http://127.0.0.1:5173 && cross-env ELECTRON_RENDERER_URL=http://127.0.0.1:5173 electron .\"",
+    "check:preflight": "node scripts/preflight-check.js",
+    "icon:ico": "node scripts/create-icon-ico.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "electron .",
+    "pack": "node scripts/preflight-check.js && vite build && electron-builder --dir",
+    "dist": "node scripts/preflight-check.js && vite build && electron-builder",
+    "dist:win": "node scripts/preflight-check.js && vite build && electron-builder --win"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^7.1.7",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.9.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.0.0",
+    "electron": "^38.1.2",
+    "electron-builder": "^26.0.12",
+    "wait-on": "^9.0.1"
+  },
+  "build": {
+    "appId": "com.tokenhub.desktop",
+    "productName": "TokenHub",
+    "electronVersion": "38.8.6",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "build/**/*",
+      "electron/**/*",
+      "src/db/**/*",
+      "src/providers/**/*",
+      "src/services/**/*",
+      "src/data/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "${productName} Setup ${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "${productName} ${version}.${ext}"
+    }
+  }
+}

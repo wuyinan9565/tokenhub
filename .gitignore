@@ -1,0 +1,44 @@
+# Dependencies and build output
+node_modules/
+dist/
+release/
+out/
+
+# Environment and secrets
+.env
+.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local databases and runtime data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+/data/
+logs/
+.cache/
+*.log
+
+# User configuration
+config.json
+settings.json
+local-config.json
+user-data/
+.tokenhub/
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test and cache output
+coverage/
+.vite/
+*.tmp
+*.temp
