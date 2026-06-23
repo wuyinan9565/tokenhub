@@ -1,4 +1,4 @@
-# TokenHub v0.7.0 发布指南
+# TokenHub v0.7.0 Alpha 发布指南
 
 本指南用于手动创建 GitHub 仓库和 Release。不要在没有确认的情况下自动上传、自动发布或自动推送。
 
@@ -46,13 +46,19 @@ v0.7.0
 Title：
 
 ```text
-TokenHub v0.7.0 - Windows 测试版
+TokenHub v0.7.0 - Windows Alpha 测试版
 ```
 
 Release 正文使用：
 
 ```text
 docs/GITHUB_RELEASE_v0.7.0.md
+```
+
+Release 正文顶部必须保留：
+
+```text
+注意：这是 Alpha 测试版，未做代码签名，Windows 可能提示未知发布者。建议先使用便携版测试。
 ```
 
 ## 4. 上传附件

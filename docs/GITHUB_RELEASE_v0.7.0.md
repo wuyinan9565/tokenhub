@@ -1,4 +1,6 @@
-# TokenHub v0.7.0 - 第一个 Windows 测试版
+# TokenHub v0.7.0 - Windows Alpha 测试版
+
+注意：这是 Alpha 测试版，未做代码签名，Windows 可能提示未知发布者。建议先使用便携版测试。
 
 ## 这是什么
 
@@ -43,6 +45,7 @@ TokenHub 是一个本地 AI API 成本监控器，可以帮助你查看 OpenAI�
 - 默认不保存完整 prompt
 - 不记录完整 API Key
 - 未做代码签名，Windows 可能提示未知发布者
+- 反馈截图不要包含完整 API Key
 
 ## 已知限制
 

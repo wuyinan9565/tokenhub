@@ -4,7 +4,9 @@
 
 TokenHub 是一个 Windows 桌面工具，帮助你监控 OpenAI、OpenRouter、DeepSeek 以及 OpenAI-compatible 请求的用量、余额和费用，防止 API 账单失控。
 
-当前版本：v0.7.0。
+当前版本：v0.7.0 Alpha / Windows 测试版。
+
+注意：当前是测试版，未做代码签名，Windows 可能提示未知发布者。建议先使用便携版测试。API Key 只保存在本机，不上传服务器；反馈截图时不要包含完整 API Key。
 
 ## 核心卖点
 
@@ -64,6 +66,8 @@ TokenHub 是一个 Windows 桌面工具，帮助你监控 OpenAI、OpenRouter、
 - 便携版示例：`TokenHub 0.7.0.exe`
 
 安装包适合长期使用，便携版适合临时测试。首次启动后，数据库和本地配置会保存在 Electron 的 userData 目录中，具体路径可在“设置”页面查看。
+
+当前 v0.7.0 未做代码签名，如果 Windows 提示未知发布者，这是 Alpha 测试版的正常情况。
 
 ## 开发运行方法
 
